@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f3f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+            text-align: center;
+            width: 400px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🔐 AI Password Strength Analyzer</h2>
+        <input type="password" id="password" placeholder="Enter your password" />
+        <button onclick="checkPassword()">Check Strength</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function checkPassword() {
+            const pw = document.getElementById("password").value;
+            if (!pw) {
+                alert("Please enter a password first!");
+                return;
+            }
+            const res = await fetch("/check", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({password: pw})
+            });
+            const data = await res.json();
+            document.getElementById("result").innerHTML = `
+                <b>Strength:</b> ${data.strength}<br>
+                <b>Score:</b> ${data.score}%<br>
+                <b>Suggestion:</b> ${data.suggestion}
+            `;
+        }
+    </script>
+</body>
+</html>
